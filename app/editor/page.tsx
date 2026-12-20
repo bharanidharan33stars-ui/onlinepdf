@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { SITE } from "@/lib/config";
+import { EditorApp } from "@/components/editor/editor-app";
+
+export const metadata: Metadata = {
+  title: "PDF Editor",
+  description: "Edit, annotate, organize and export PDF files directly in your browser. Free, private and without registration.",
+  alternates: { canonical: "/editor" },
+  openGraph: {
+    title: `PDF Editor | ${SITE.name}`,
+    description: "Edit, annotate, organize and export PDF files directly in your browser.",
+    url: `${SITE.url}/editor`,
+    type: "website",
+  },
+};
+
+export default function EditorPage() {
+  return <EditorApp />;
+}

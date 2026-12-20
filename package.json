@@ -1,0 +1,40 @@
+{
+  "name": "pdfcraft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free client-side PDF editor and toolkit that runs entirely in the browser.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/flatten-rsc-payloads.mjs",
+    "start": "node scripts/serve-out.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "node scripts/copy-pdf-worker.mjs"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-dropzone": "^20.2.3",
+    "tailwind-merge": "^3.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "playwright-core": "^1.58.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+tmp-*.pdf
+tmp-*.mjs
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+public/pdf.worker.min.mjs
+.DS_Store
+tests/e2e/.artifacts
+tests/e2e/artifacts
