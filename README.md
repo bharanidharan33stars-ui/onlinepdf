@@ -48,28 +48,34 @@ Open <http://localhost:3000> for the homepage or <http://localhost:3000/editor> 
 
 ---
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare)
 
 The app is a **fully static export**: `next.config.ts` sets `output: "export"`, `images.unoptimized`, and `trailingSlash: true`, so `npm run build` writes a deployable site to `out/`. There are no API routes, server actions or server functions.
 
-1. Push the project to a Git repository (GitHub/GitLab).
-2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Choose the repository and use:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `out`
-   - **Environment variable:** `NODE_VERSION` = `22` (Next.js 16 needs Node 20.9+; Cloudflare's default may be older).
-4. Deploy. Cloudflare serves `out/` at the project URL; add a custom domain in the Pages project settings if you want.
+### Workers (recommended; what `wrangler.jsonc` is for)
 
-Or upload an existing build directly:
+`wrangler.jsonc` deploys the app as **Workers static assets** straight from `out/` (with `not_found_handling: "404-page"` and `_headers` support). It deliberately does **not** use the OpenNext adapter: OpenNext expects a server build (`.next/standalone`), which a static export does not produce.
+
+1. Push the project to a Git repository.
+2. In **Workers & Pages**, connect the repository to your Worker (`pdfonline`).
+3. Use **Build command** `npm run build` and **Deploy command** `npx wrangler deploy` (Wrangler reads `wrangler.jsonc` and uploads `out/`). If the dashboard asks for an output directory, set it to `out`.
+4. Add `NODE_VERSION=22` (or newer) as an environment variable if the default Node version is below 20.9.
+5. Deploy. Add a custom domain in the Worker settings if desired.
+
+Or deploy manually:
 
 ```bash
 npm run build
-npx wrangler pages deploy out --project-name pdfcraft
+npx wrangler deploy
 ```
 
-Notes for the Cloudflare deployment:
+### Pages (alternative)
 
-- `public/_headers` is copied to `out/_headers` and configures long-lived caching for `/_next/static/*`, `/fonts/*` and the PDF worker, plus `nosniff` / referrer headers.
+Create a Pages project from the repository with build command `npm run build` and output directory `out`, or upload a build directly with `npx wrangler pages deploy out --project-name pdfonline`.
+
+Notes:
+
+- `public/_headers` is copied to `out/_headers` and configures long-lived caching for `/_next/static/*`, `/fonts/*` and the PDF worker, plus `nosniff` / referrer headers. Both Workers static assets and Pages support it.
 - `trailingSlash: true` emits `route/index.html`, which static hosts serve unambiguously.
 - `scripts/flatten-rsc-payloads.mjs` runs after the build and copies Next's nested RSC payload files to the dotted paths the client prefetches, so prefetching does not 404 on a plain static host.
 - No `compatibility_flags` or `nodejs_compat` are required because the deployment has no server-side code.
