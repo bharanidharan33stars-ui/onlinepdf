@@ -1,7 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pdfonline",
+  // Must match the Worker created in the Cloudflare dashboard (the CI system
+  // overrides this name otherwise).
+  "name": "pdfonlinein",
   "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "preview_urls": false,
   // This app is a fully static Next.js export (`out/`), so it is deployed as
   // Cloudflare Workers static assets. Do not run the OpenNext adapter here:
   // `output: "export"` produces no `.next/standalone` server bundle.

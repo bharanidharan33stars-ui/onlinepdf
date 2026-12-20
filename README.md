@@ -57,7 +57,7 @@ The app is a **fully static export**: `next.config.ts` sets `output: "export"`, 
 `wrangler.jsonc` deploys the app as **Workers static assets** straight from `out/` (with `not_found_handling: "404-page"` and `_headers` support). It deliberately does **not** use the OpenNext adapter: OpenNext expects a server build (`.next/standalone`), which a static export does not produce.
 
 1. Push the project to a Git repository.
-2. In **Workers & Pages**, connect the repository to your Worker (`pdfonline`).
+2. In **Workers & Pages**, connect the repository to your Worker (the config uses `pdfonlinein`; keep it in sync with the dashboard name).
 3. Use **Build command** `npm run build` and **Deploy command** `npx wrangler deploy` (Wrangler reads `wrangler.jsonc` and uploads `out/`). If the dashboard asks for an output directory, set it to `out`.
 4. Add `NODE_VERSION=22` (or newer) as an environment variable if the default Node version is below 20.9.
 5. Deploy. Add a custom domain in the Worker settings if desired.
