@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
@@ -6,13 +7,19 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+
   title: {
-    default: `${SITE.name} — Edit PDF Files Online for Free`,
+    default: `${SITE.name} — Free Online PDF Tools`,
     template: `%s | ${SITE.name}`,
   },
-  description: SITE.description,
+
+  description:
+    "Edit, merge, split, compress and manage PDF files online for free. Fast, secure and private PDF tools that work directly in your browser.",
+
   applicationName: SITE.name,
+
   keywords: [
+    "free online pdf tools",
     "pdf editor",
     "edit pdf online",
     "free pdf editor",
@@ -20,25 +27,37 @@ export const metadata: Metadata = {
     "split pdf",
     "compress pdf",
     "pdf tools",
-    "client-side pdf",
+    "online pdf converter",
     "private pdf editor",
   ],
+
   authors: [{ name: SITE.name }],
+
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name} — Edit PDF Files Online for Free`,
-    description: SITE.description,
+    title: `${SITE.name} — Free Online PDF Tools`,
+    description:
+      "Free online PDF tools to edit, merge, split and compress PDF files.",
     url: SITE.url,
   },
+
   twitter: {
     card: "summary",
-    title: `${SITE.name} — Edit PDF Files Online for Free`,
-    description: SITE.description,
+    title: `${SITE.name} — Free Online PDF Tools`,
+    description:
+      "Edit, merge, split and compress PDF files online for free.",
   },
-  robots: { index: true, follow: true },
-  // Google Search Console ownership verification (HTML tag method).
-  verification: { google: "v1DwxdLPQUWNjrfMxSZKcApdOfqpFxOgwVTNin4U4fU" },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  // Google Search Console verification
+  verification: {
+    google: "v1DwxdLPQUWNjrfMxSZKcApdOfqpFxOgwVTNin4U4fU",
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,7 +67,11 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html lang="en">
       <body className="min-h-dvh bg-white text-ink antialiased">
