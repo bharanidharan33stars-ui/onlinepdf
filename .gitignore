@@ -10,9 +10,7 @@ tmp-*.mjs
 *.tsbuildinfo
 next-env.d.ts
 public/pdf.worker.min.mjs
-.wrangler
-.dev.vars
-.open-next
+.vercel
 .DS_Store
 tests/e2e/.artifacts
 tests/e2e/artifacts

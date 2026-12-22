@@ -48,38 +48,24 @@ Open <http://localhost:3000> for the homepage or <http://localhost:3000/editor> 
 
 ---
 
-## Deployment (Cloudflare)
+## Deployment (Vercel)
 
-The app is a **fully static export**: `next.config.ts` sets `output: "export"`, `images.unoptimized`, and `trailingSlash: true`, so `npm run build` writes a deployable site to `out/`. There are no API routes, server actions or server functions.
-
-### Workers (recommended; what `wrangler.jsonc` is for)
-
-`wrangler.jsonc` deploys the app as **Workers static assets** straight from `out/` (with `not_found_handling: "404-page"` and `_headers` support). It deliberately does **not** use the OpenNext adapter: OpenNext expects a server build (`.next/standalone`), which a static export does not produce.
+The app is a **fully static export**: `next.config.ts` sets `output: "export"`, `images.unoptimized`, and `trailingSlash: true`, so `npm run build` writes a deployable site to `out/`. There are no API routes, server actions or server functions, so nothing runs server-side.
 
 1. Push the project to a Git repository.
-2. In **Workers & Pages**, connect the repository to your Worker (the config uses `pdfonlinein`; keep it in sync with the dashboard name).
-3. Use **Build command** `npm run build` and **Deploy command** `npx wrangler deploy` (Wrangler reads `wrangler.jsonc` and uploads `out/`). If the dashboard asks for an output directory, set it to `out`.
-4. Add `NODE_VERSION=22` (or newer) as an environment variable if the default Node version is below 20.9.
-5. Deploy. Add a custom domain in the Worker settings if desired.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the **Next.js** framework preset and the default build command (`npm run build`). Vercel detects the static export and serves `out/`; if your project settings expose an output directory override, set it to `out`.
+4. Deploy. No environment variables are required. Vercel's Node.js version (20.9+) satisfies Next.js 16's requirement.
 
-Or deploy manually:
+`vercel.json` adds long-lived caching for the PDF worker and the Inter fonts, plus `nosniff` and referrer-policy headers. Vercel already caches `/_next/static/*` immutably.
 
-```bash
-npm run build
-npx wrangler deploy
-```
-
-### Pages (alternative)
-
-Create a Pages project from the repository with build command `npm run build` and output directory `out`, or upload a build directly with `npx wrangler pages deploy out --project-name pdfonline`.
+Because `out/` is a plain static site, it can also be hosted anywhere else (Netlify, S3, nginx, or Cloudflare Pages/Workers with an `assets.directory` pointing at `out/`). `npm start` serves the exported folder locally so you can verify a production build before deploying.
 
 Notes:
 
-- `public/_headers` is copied to `out/_headers` and configures long-lived caching for `/_next/static/*`, `/fonts/*` and the PDF worker, plus `nosniff` / referrer headers. Both Workers static assets and Pages support it.
 - `trailingSlash: true` emits `route/index.html`, which static hosts serve unambiguously.
 - `scripts/flatten-rsc-payloads.mjs` runs after the build and copies Next's nested RSC payload files to the dotted paths the client prefetches, so prefetching does not 404 on a plain static host.
-- No `compatibility_flags` or `nodejs_compat` are required because the deployment has no server-side code.
-- `npm start` serves the same `out/` folder locally so you can verify the production build before deploying.
+- No server code, database or `nodejs_compat` flag is involved.
 
 ---
 
@@ -101,9 +87,10 @@ lib/
 workers/pdf-worker.ts  Web Worker entry for pdf-lib processing
 types/               Domain types (editor and PDF)
 scripts/             Worker copy, RSC payload flattening, static preview server
+vercel.json          Response headers for the Vercel deployment
 tests/unit/          Vitest unit tests
 tests/e2e/           Playwright scripts using the system Chrome
-public/              Inter fonts, PDF.js worker, _headers
+public/              Inter fonts and the PDF.js worker
 ```
 
 ### How the editor works

@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
     config.resolve.alias = { ...config.resolve.alias, canvas: false };
     return config;
   },
-  // Static export has no server, so HTTP headers are configured on the host instead.
-  // For Cloudflare Pages this lives in public/_headers (copied into out/).
+  // Static export has no server: response headers are configured on the host
+  // (see vercel.json for the Vercel deployment).
 };
 
 export default nextConfig;

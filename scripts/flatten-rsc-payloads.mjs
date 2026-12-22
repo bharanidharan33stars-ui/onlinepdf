@@ -4,8 +4,8 @@
 // while the client prefetches the dotted form:
 //   /editor/__next.editor.__PAGE__.txt
 //   /tools/merge-pdf/__next.tools$d$slug.__PAGE__.txt
-// Plain static hosts (Cloudflare Pages included) cannot map one to the other, so the
-// prefetch 404s. Copy every nested payload to its dotted sibling after the build.
+// Plain static hosts cannot map one to the other, so the prefetch 404s.
+// Copy every nested payload to its dotted sibling after the build.
 import { copyFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
