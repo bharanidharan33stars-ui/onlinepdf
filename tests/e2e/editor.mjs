@@ -20,9 +20,13 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
 const page = await context.newPage();
 const pageErrors = [];
+// Vercel injects /_vercel/insights/script.js on its platform; it 404s when the
+// production export is served locally, which is expected.
+const VERCEL_ANALYTICS = /\/_vercel\/insights\//;
 page.on("pageerror", (error) => pageErrors.push(`pageerror: ${error.message}`));
 page.on("console", (message) => {
-  if (message.type() === "error") pageErrors.push(`console: ${message.text()}`);
+  if (message.type() !== "error" || VERCEL_ANALYTICS.test(message.location().url)) return;
+  pageErrors.push(`console: ${message.text()}`);
 });
 
 const step = (name) => console.log(`\n• ${name}`);

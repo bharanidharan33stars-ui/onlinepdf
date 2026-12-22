@@ -36,14 +36,19 @@ const TOOL_PATHS = [
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 
+// Vercel injects /_vercel/insights/script.js on its platform; it 404s when the
+// production export is served locally, which is expected.
+const VERCEL_ANALYTICS = /\/_vercel\/insights\//;
+
 function trackErrors(page) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+    if (message.type() !== "error" || VERCEL_ANALYTICS.test(message.location().url)) return;
+    errors.push(`console: ${message.text()}`);
   });
   page.on("response", (response) => {
-    if (response.status() >= 400) errors.push(`http ${response.status()}: ${response.url()}`);
+    if (response.status() >= 400 && !VERCEL_ANALYTICS.test(response.url())) errors.push(`http ${response.status()}: ${response.url()}`);
   });
   return errors;
 }

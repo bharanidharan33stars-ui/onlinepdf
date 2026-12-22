@@ -105,8 +105,8 @@ public/              Inter fonts and the PDF.js worker
 
 ## Privacy
 
-- Documents are opened, edited and saved **entirely in your browser**. There is no backend, no upload endpoint, no account and no analytics.
-- File contents are never logged. The only network requests are for the app's own static assets (JS/CSS, fonts and the PDF worker).
+- Documents are opened, edited and saved **entirely in your browser**. There is no backend, no upload endpoint and no account.
+- File contents are never logged. The app only loads its own static assets (JS/CSS, fonts and the PDF worker). The deployed site additionally uses **Vercel Web Analytics** for aggregate page views: it sets no cookies, does not fingerprint visitors, and never receives document content or file names. Blocking it does not affect any feature.
 - Exported files are generated locally and downloaded directly.
 
 ## Supported operations and limitations

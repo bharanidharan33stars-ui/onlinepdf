@@ -90,7 +90,7 @@ function EditorLanding() {
 
         <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted">
           <ShieldCheck aria-hidden className="size-3.5 text-success" />
-          Your documents stay on your device. No uploads, accounts or tracking.
+          Your documents stay on your device. No uploads or accounts.
         </p>
       </main>
     </div>
