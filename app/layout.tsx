@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   robots: { index: true, follow: true },
+  // Google Search Console ownership verification (HTML tag method).
+  verification: { google: "v1DwxdLPQUWNjrfMxSZKcApdOfqpFxOgwVTNin4U4fU" },
 };
 
 export const viewport: Viewport = {
