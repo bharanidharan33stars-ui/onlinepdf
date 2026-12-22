@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/config";
+import { websiteSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -76,6 +78,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-dvh bg-white text-ink antialiased">
         {children}
+        <JsonLd data={websiteSchema()} />
         <Analytics />
       </body>
     </html>

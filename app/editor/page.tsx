@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/config";
+import { editorSchema } from "@/lib/seo";
 import { EditorApp } from "@/components/editor/editor-app";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "PDF Editor",
@@ -15,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function EditorPage() {
-  return <EditorApp />;
+  return (
+    <>
+      <EditorApp />
+      <JsonLd data={editorSchema()} />
+    </>
+  );
 }

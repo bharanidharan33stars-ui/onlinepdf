@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/lib/config";
+import { breadcrumbSchema, toolSchema } from "@/lib/seo";
 import { TOOLS, getTool } from "@/lib/tools/registry";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { MergeTool } from "@/components/tools/merge-tool";
 import { SplitTool } from "@/components/tools/split-tool";
@@ -100,6 +102,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <ToolShell tool={tool}>
+      <JsonLd data={[toolSchema(tool), breadcrumbSchema(tool)]} />
       <ToolBody slug={tool.slug} />
     </ToolShell>
   );

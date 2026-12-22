@@ -25,6 +25,8 @@ import { UploadZone } from "@/components/upload-zone";
 import { ToolIcon } from "@/components/tools/tool-icons";
 import { TOOLS } from "@/lib/tools/registry";
 import { MAX_FILE_SIZE_MB, SITE } from "@/lib/config";
+import { faqPageSchema, webApplicationSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 const FEATURES = [
   {
@@ -111,6 +113,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col">
+      <JsonLd data={[webApplicationSchema(), faqPageSchema(FAQS)]} />
       <Navbar />
       <main className="flex-1">
         {/* Hero */}
