@@ -5,11 +5,11 @@ import { EditorApp } from "@/components/editor/editor-app";
 export const metadata: Metadata = {
   title: "PDF Editor",
   description: "Edit, annotate, organize and export PDF files directly in your browser. Free, private and without registration.",
-  alternates: { canonical: "/editor" },
+  alternates: { canonical: "/editor/" },
   openGraph: {
     title: `PDF Editor | ${SITE.name}`,
     description: "Edit, annotate, organize and export PDF files directly in your browser.",
-    url: `${SITE.url}/editor`,
+    url: new URL("/editor/", SITE.url).toString(),
     type: "website",
   },
 };

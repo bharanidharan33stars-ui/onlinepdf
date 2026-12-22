@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const { slug } = await params;
   const tool = getTool(slug);
   if (!tool) return { title: "Tool not found" };
-  const canonical = `/tools/${tool.slug}`;
+  const canonical = `/tools/${tool.slug}/`;
   const title = `${tool.name} — Free & Private`;
   return {
     title,
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     openGraph: {
       title: `${tool.name} | ${SITE.name}`,
       description: tool.tagline,
-      url: `${SITE.url}${canonical}`,
+      url: new URL(canonical, SITE.url).toString(),
       type: "website",
     },
     twitter: {

@@ -7,7 +7,7 @@ export const SITE = {
   tagline: "Free client-side PDF editor & toolkit",
   description:
     "Edit, organize, annotate and manage PDF documents directly in your browser. No uploads. No registration. Completely free.",
-  url: "https://pdfcraft.local",
+  url: "https://onlinepdffree.vercel.app",
 } as const;
 
 /** Maximum size of a PDF a user can open, in megabytes. */

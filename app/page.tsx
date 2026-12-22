@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -102,6 +103,10 @@ const FAQS = [
     a: "No. Encryption and decryption run in a Web Worker on your device using the Web Crypto API and pdf-lib. Choose a password you will remember — there is no password recovery, and Unlock PDF requires the correct password.",
   },
 ];
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
